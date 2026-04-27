@@ -19,34 +19,42 @@ import { TaskContext } from '@context/TaskContext';
 
 const DRAWER_WIDTH = 240;
 
+type PageType = 'dashboard' | 'kanban' | 'history' | 'settings';
+
 interface SidebarProps {
     open: boolean;
+    currentPage?: PageType;
+    onPageChange?: (page: PageType) => void;
 }
 
-export const Sidebar: FC<SidebarProps> = ({ open }) => {
+export const Sidebar: FC<SidebarProps> = ({ open, currentPage = 'kanban', onPageChange }) => {
     const { getStatistics } = useContext(TaskContext);
     const stats = getStatistics();
 
-    const menuItems = [
+    const menuItems: { label: string; icon: React.ReactNode; badge: number | null; page: PageType }[] = [
         {
             label: '仪表盘',
             icon: <DashboardIcon />,
             badge: stats.total,
+            page: 'dashboard',
         },
         {
             label: '任务看板',
             icon: <AssignmentIcon />,
             badge: null,
+            page: 'kanban',
         },
         {
             label: '操作历史',
             icon: <HistoryIcon />,
             badge: null,
+            page: 'history',
         },
         {
             label: '设置',
             icon: <SettingsIcon />,
             badge: null,
+            page: 'settings',
         },
     ];
 
@@ -153,17 +161,44 @@ export const Sidebar: FC<SidebarProps> = ({ open }) => {
             </Box>
             <Divider />
             <List>
-                {menuItems.map((item, index) => (
-                    <ListItem key={index} disablePadding>
-                        <ListItemButton>
-                            <ListItemIcon>{item.icon}</ListItemIcon>
-                            <ListItemText primary={item.label} />
+                {menuItems.map((item) => (
+                    <ListItem key={item.page} disablePadding>
+                        <ListItemButton
+                            selected={currentPage === item.page}
+                            onClick={() => onPageChange?.(item.page)}
+                            sx={{
+                                '&.Mui-selected': {
+                                    bgcolor: 'primary.main',
+                                    color: 'primary.contrastText',
+                                    '&:hover': {
+                                        bgcolor: 'primary.dark',
+                                    },
+                                    '& .MuiListItemIcon-root': {
+                                        color: 'primary.contrastText',
+                                    },
+                                },
+                            }}
+                        >
+                            <ListItemIcon
+                                sx={{
+                                    color: currentPage === item.page ? 'inherit' : 'text.secondary',
+                                    minWidth: '40px',
+                                }}
+                            >
+                                {item.icon}
+                            </ListItemIcon>
+                            <ListItemText
+                                primary={item.label}
+                                primaryTypographyProps={{
+                                    fontWeight: currentPage === item.page ? 600 : 400,
+                                }}
+                            />
                             {item.badge !== null && (
                                 <Typography
                                     variant="caption"
                                     sx={{
-                                        bgcolor: 'primary.main',
-                                        color: 'primary.contrastText',
+                                        bgcolor: currentPage === item.page ? 'primary.contrastText' : 'primary.main',
+                                        color: currentPage === item.page ? 'primary.main' : 'primary.contrastText',
                                         borderRadius: '50%',
                                         width: '20px',
                                         height: '20px',

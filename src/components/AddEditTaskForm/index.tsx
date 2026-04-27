@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useState, useContext } from 'react';
+import { ChangeEvent, FC, useState, useContext, useEffect } from 'react';
 import {
     Box,
     Button,
@@ -40,7 +40,7 @@ export const AddEditTaskForm: FC<AddEditTaskFormProps> = ({ open, onClose, editT
 
     const [errors, setErrors] = useState<{ title?: string }>({});
 
-    useState(() => {
+    useEffect(() => {
         if (editTask) {
             setTitle(editTask.title);
             setDescription(editTask.description);
@@ -48,7 +48,7 @@ export const AddEditTaskForm: FC<AddEditTaskFormProps> = ({ open, onClose, editT
             setPriority(editTask.priority);
             setDueDate(editTask.dueDate || '');
             setAssignee(editTask.assignee || '');
-            setTags(editTask.tags);
+            setTags([...editTask.tags]);
         } else {
             setTitle('');
             setDescription('');
@@ -59,7 +59,7 @@ export const AddEditTaskForm: FC<AddEditTaskFormProps> = ({ open, onClose, editT
             setTags([]);
         }
         setErrors({});
-    });
+    }, [editTask, initialStatus]);
 
     const handleTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
         setTitle(event.target.value);
