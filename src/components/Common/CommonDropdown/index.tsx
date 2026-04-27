@@ -1,4 +1,4 @@
-import {FC, useEffect, useState} from "react";
+import {FC, useCallback, useEffect, useRef, useState} from "react";
 import {Button, List, ListItem, Paper, Popover, styled} from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
@@ -27,32 +27,42 @@ export const CommonDropdown: FC<Props> = ({buttonText, options, onChange}: Props
         setButtonWidth(event.currentTarget.clientWidth);
     };
 
-    const handleClose = (selectedOption?: string) => {
+    const handleClose = useCallback((selectedOption?: string) => {
         setAnchorEl(null);
         setButtonWidth(null);
         if(selectedOption && onChange) {
             setSelectedOption(selectedOption)
             onChange(selectedOption);
         }
-    };
+    }, [onChange]);
 
     const open = Boolean(anchorEl);
     const id = open ? 'dropdown-popover' : undefined;
 
-    const handleOutsideClick = (event: MouseEvent) => {
-        if (anchorEl && !anchorEl.contains(event.target as Node)) {
-            handleClose();
-        }
-    };
+    const anchorElRef = useRef<HTMLElement | null>(null);
+    useEffect(() => {
+        anchorElRef.current = anchorEl;
+    }, [anchorEl]);
+
+    const handleCloseRef = useRef(handleClose);
+    useEffect(() => {
+        handleCloseRef.current = handleClose;
+    }, [handleClose]);
 
     useEffect(() => {
+        const handleOutsideClick = (event: MouseEvent) => {
+            if (anchorElRef.current && !anchorElRef.current.contains(event.target as Node)) {
+                handleCloseRef.current();
+            }
+        };
+
         if(!Object.keys(options).length) {
             window.addEventListener('mousedown', handleOutsideClick);
             return () => {
                 window.removeEventListener('mousedown', handleOutsideClick);
             };
         }
-    }, [anchorEl, selectedOption]);
+    }, [options]);
 
     return (
         <>
