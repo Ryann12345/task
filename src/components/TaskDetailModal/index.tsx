@@ -49,7 +49,10 @@ export const TaskDetailModal: FC<TaskDetailModalProps> = ({ open, onClose, task,
 
     useEffect(() => {
         if (task) {
-            setEditedTask(task);
+            setEditedTask({
+                ...task,
+                tags: task.tags || [],
+            });
             setIsEditing(false);
         }
     }, [task]);
@@ -69,10 +72,11 @@ export const TaskDetailModal: FC<TaskDetailModalProps> = ({ open, onClose, task,
     };
 
     const handleAddTag = () => {
-        if (newTag.trim() && editedTask.tags && !editedTask.tags.includes(newTag.trim())) {
+        const currentTags = editedTask.tags || [];
+        if (newTag.trim() && !currentTags.includes(newTag.trim())) {
             setEditedTask({
                 ...editedTask,
-                tags: [...editedTask.tags, newTag.trim()],
+                tags: [...currentTags, newTag.trim()],
             });
             setNewTag('');
         }

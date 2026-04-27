@@ -242,24 +242,27 @@ export const KanbanBoard: FC = () => {
                 display: 'flex',
                 flexDirection: 'column',
                 minWidth: 0,
+                height: 0,
             }}
         >
             <Box
                 sx={{
                     flexGrow: 1,
                     p: 2,
-                    overflowY: 'auto',
                     overflowX: 'auto',
+                    overflowY: 'hidden',
                     bgcolor: 'grey.100',
-                    minHeight: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
                 }}
             >
                 <Box
                     sx={{
                         display: 'flex',
                         gap: 2,
-                        minWidth: 'fit-content',
-                        minHeight: '100%',
+                        flexGrow: 1,
+                        minWidth: 'max-content',
+                        overflowY: 'auto',
                     }}
                 >
                     <DndContext
