@@ -10,7 +10,7 @@ export default defineConfig({
       '@utils': '/src/utils',
       '@pages': '/src/pages',
       '@context': '/src/context',
-      '@types': '/src/types',
+      '@appTypes': '/src/types',
       '@routes': '/src/routes',
       '@assets': '/src/assets',
     }
