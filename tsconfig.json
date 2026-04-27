@@ -11,7 +11,7 @@
       "@utils/*": ["utils/*"],
       "@pages/*": ["pages/*"],
       "@context/*": ["context/*"],
-      "@types/*": ["types/*"],
+      "@appTypes/*": ["types/*"],
       "@routes/*": ["routes/*"],
       "@assets/*": ["assets/*"],
     },

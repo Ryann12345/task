@@ -10,7 +10,7 @@ import TaskStatus from "@components/TaskStatus";
 import {useNavigate} from "react-router-dom";
 import {TaskHistory} from "@components/TaskHistory";
 import {DeleteTask} from "@components/DeleteTask";
-import {TasksData} from "@types/types";
+import {TasksData} from "@appTypes/types";
 
 type Props = {
     task: TasksData
